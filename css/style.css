@@ -8,3 +8,5 @@ html[data-theme="dark"]{--bg:#151f25;--surface:#1c2a32;--surface-2:#22323b;--ink
 /* Project action links */
 .project-actions{display:flex;flex-wrap:wrap;gap:18px;margin-top:auto}
 .project-actions .project-link{margin-top:0}
+
+.visual-keyboard{background:#1b2a32;display:flex;align-items:center;justify-content:center}.keyboard-demo{width:min(86%,390px);margin-top:14px;padding:10px;background:#101b22;border:1px solid #40525a;box-shadow:0 12px 28px rgba(0,0,0,.25);display:grid;gap:5px}.keyboard-top{display:flex;justify-content:space-between;padding:0 4px 5px;color:#d9a65a;font-size:11px}.keyboard-row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.keyboard-row i{font-style:normal;text-align:center;padding:7px 0;background:#344750;border:1px solid #4b6069;border-radius:3px;color:#f0eee7;font:13px Georgia}.keyboard-bottom{grid-template-columns:.7fr .8fr 2.7fr .8fr .8fr}.keyboard-row .space-key{font-size:10px;color:#e8bd79}
