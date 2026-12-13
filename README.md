@@ -31,11 +31,10 @@ No dependencies are required.
 
 ## Deploy to GitHub Pages
 
-1. Create a repository named `Isurusenavirathne.github.io` under the GitHub account `Isurusenavirathne`.
-2. Upload the contents of this project to the repository root (not the containing folder).
-3. In **Settings → Pages**, choose **Deploy from a branch**.
-4. Select the `main` branch and the `/ (root)` folder, then save.
-5. After GitHub Pages finishes publishing, verify `https://isurusenavirathne.github.io/` and the repository's Pages settings.
+1. Open this repository's **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select the `main` branch and the `/ (root)` folder, then save.
+4. After GitHub Pages finishes publishing, verify `https://isurusenavirathne.github.io/Isuru-Senavirathna-Portfolio/` and the repository's Pages settings.
 
 Do not enable public deployment until the owner has reviewed and approved all content and the repository visibility.
 
