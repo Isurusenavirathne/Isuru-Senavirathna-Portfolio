@@ -85,3 +85,6 @@ Edit CSS custom properties at the top of `css/style.css`. The light/dark palette
 - [ ] Check mobile navigation, theme toggle and project filters.
 - [ ] Check the GitHub Pages deployment status and inspect the live site.
 - [ ] Review privacy, accessibility, SEO metadata and broken links.
+## Optimization branch (2026-12-15)
+
+Branch `improvement/portfolio-optimization`: raised minimum font sizes for readability, added Open Graph/Twitter social-preview image, removed obsolete keywords meta, fixed 404 asset/home paths for nested URLs under the GitHub Pages project path, and hardened theme/menu JavaScript (stored-theme validation, null checks, Escape-to-close with focus restoration). See `FINAL-REPORT.md` for the evidence-based audit summary. No owner content was added or changed.

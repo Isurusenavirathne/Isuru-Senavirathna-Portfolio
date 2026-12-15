@@ -9,7 +9,7 @@
     try { return localStorage.getItem('portfolio-theme'); } catch { return null; }
   })();
   const preferredDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const initialTheme = storedTheme || (preferredDark ? 'dark' : 'light');
+  const initialTheme = (storedTheme === 'dark' || storedTheme === 'light') ? storedTheme : (preferredDark ? 'dark' : 'light');
   root.dataset.theme = initialTheme;
 
   function updateThemeButton() {
@@ -17,19 +17,20 @@
     themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     themeButton.setAttribute('title', dark ? 'Switch to light theme' : 'Switch to dark theme');
   }
-  updateThemeButton();
-  themeButton.addEventListener('click', () => {
+  if (themeButton) updateThemeButton();
+  themeButton && themeButton.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch { /* Storage may be unavailable. */ }
     updateThemeButton();
   });
 
-  menuButton.addEventListener('click', () => {
+  menuButton && nav && menuButton.addEventListener('click', () => {
     const isOpen = nav.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(isOpen));
     menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
   });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav && nav.classList.contains('open')) { nav.classList.remove('open'); if (menuButton) { menuButton.setAttribute('aria-expanded','false'); menuButton.focus(); } } });
+  nav && nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
     nav.classList.remove('open');
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.setAttribute('aria-label', 'Open navigation');
