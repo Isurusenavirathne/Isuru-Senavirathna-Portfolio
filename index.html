@@ -7,6 +7,7 @@
 <meta name="description" content="Isuru Senavirathna is a Cisco Instructor with the Vocational Training Authority of Sri Lanka at Narahenpita and Core Founder of Cyber Craft Digital Academy, teaching networking and building practical network, CCTV and embedded-systems tools.">
 <link rel="canonical" href="https://isurusenavirathne.github.io/Isuru-Senavirathna-Portfolio/">
 <meta name="robots" content="index,follow">
+<meta name="theme-color" content="#F3F1EA">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Isuru Senavirathna — Cisco Instructor, Sri Lanka">
 <meta property="og:description" content="Cisco Instructor at the Vocational Training Authority, Narahenpita · Core Founder, Cyber Craft Digital Academy · Networking, infrastructure and practical technology education.">
@@ -16,7 +17,75 @@
 <meta name="twitter:title" content="Isuru Senavirathna — Cisco Instructor, Sri Lanka">
 <meta name="twitter:description" content="Networking, infrastructure and technical education — taught hands-on, built from real field work.">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css">
+<style>/* Inlined for first paint; source of truth: css/style.css (keep in sync) */
+:root{--bg:#F3F1EA;--surface:#E5E9E2;--ink:#293B38;--muted:#43554e;--accent:#3f6557;--bronze:#6f5327;--line:#c9d2c7;--card:#fbfaf5}
+html[data-theme=dark]{--bg:#131C20;--surface:#1E2C31;--ink:#DCE5DF;--muted:#b3c4b9;--accent:#8DB5A5;--bronze:#D4B17B;--line:#31434a;--card:#1a272c}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--ink);color:var(--bg);padding:8px 14px;z-index:9}
+.site-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;padding:16px clamp(20px,5vw,64px);background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font:600 18px Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.site-head nav{display:flex;gap:20px;flex-wrap:wrap}.site-head nav a{color:var(--muted);text-decoration:none;font-size:15px;padding:6px 2px}
+.site-head nav a:hover{color:var(--accent)}
+#themeBtn{background:none;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;color:var(--ink);cursor:pointer;font-size:17px;flex:none}
+main{max-width:1120px;margin:auto;padding:0 clamp(20px,5vw,48px)}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:clamp(52px,6vw,76px) clamp(24px,4vw,48px);margin-top:28px;border:1px solid var(--line);border-radius:18px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;background-position:center}
+.hero::before{content:"FIG. 01 — NETWORK TOPOLOGY · VTA LAB";position:absolute;top:14px;left:20px;font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:var(--bronze)}
+.hero::after{content:"SCALE — HANDS-ON";position:absolute;bottom:14px;right:20px;font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:var(--muted)}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font:700 13px ui-monospace,monospace;color:var(--bronze);margin:0 0 14px}
+.eyebrow::before{content:"// "}
+h1{font:400 clamp(38px,5.4vw,64px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.02em;margin:0 0 24px}
+h2{font:400 clamp(30px,4vw,44px)/1.15 Georgia,serif;margin:0 0 28px;max-width:30ch}
+.section h2::after{content:"";display:block;width:64px;height:3px;background:var(--bronze);margin-top:16px;border-radius:2px}
+h3{font:600 20px/1.35 Georgia,serif;margin:0 0 8px}
+.lede{font-size:19px;color:var(--muted);max-width:56ch}.lede strong{color:var(--ink)}
+.hero-meta{color:var(--muted);font-size:15px}
+.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{padding:12px 22px;border:1px solid var(--accent);border-radius:999px;text-decoration:none;color:var(--accent);font-weight:600}
+.btn.solid{background:var(--accent);color:#fff}html[data-theme=dark] .btn.solid{color:#10201a}
+.topology{width:100%;max-width:560px;height:auto;color:var(--accent);justify-self:center}.topology .core{fill:var(--bronze)}
+.section{content-visibility:auto;contain-intrinsic-size:auto 720px;padding:56px 0;border-top:1px solid var(--line)}.section.contact{padding-bottom:40px}
+.section-lede{color:var(--muted);max-width:72ch;margin:0 0 28px}
+.note{color:var(--muted);margin:28px 0 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;color:var(--muted)}.cols p{margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;padding:32px 0 0;margin:36px 0 0;border-top:1px solid var(--line)}
+.stats strong{display:block;font:400 30px Georgia,serif;color:var(--accent)}.stats span{color:var(--muted);font-size:15px}
+.timeline{list-style:none;padding:0;margin:0 0 0 5px;border-left:1px solid var(--line)}
+.timeline li{position:relative;display:grid;grid-template-columns:200px 1fr;gap:8px 44px;padding:28px 0 28px 34px;border-bottom:1px solid var(--line)}
+.timeline li::before{content:"";position:absolute;left:-6px;top:36px;width:11px;height:11px;border-radius:50%;border:2px solid var(--bronze);background:var(--bg)}
+.timeline .when{grid-row:span 3;color:var(--bronze);font-weight:700;font-size:15px;margin:4px 0}
+.timeline p{margin:0;color:var(--muted);max-width:68ch}.timeline .org{color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.grid article{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;transition:transform .25s ease,border-color .25s ease}
+.grid article::before{content:"";position:absolute;top:16px;left:28px;width:28px;height:3px;background:var(--accent);border-radius:2px}
+.grid article:hover{transform:translateY(-3px);border-color:var(--accent)}
+.grid p{color:var(--muted);margin:0 0 10px}.grid .links{margin-top:16px}.grid .links a{font-weight:600}
+.projects .featured{grid-column:span 2;background:linear-gradient(135deg,var(--card),var(--surface))}
+.projects .featured h3{font-size:26px}
+.shot{border:1px dashed var(--line);border-radius:10px;padding:28px;text-align:center;color:var(--muted);font:600 13px ui-monospace,monospace;letter-spacing:.08em;margin:14px 0;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:16px 0 0}
+.chips li{font:600 13px ui-monospace,monospace;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--bg)}
+.status{font-weight:600;color:var(--bronze)}
+.cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cred{list-style:none;padding:0;margin:0;display:grid;gap:14px;align-content:start}
+.cred li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.cred strong{display:block;color:var(--ink);font-family:Georgia,serif;font-size:18px}.cred span{color:var(--muted);font-size:15px}
+.intentions{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:18px 0 0}
+.intentions li{border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--muted);font-size:15px;background:var(--card)}
+.contact-links{list-style:none;display:flex;gap:14px;flex-wrap:wrap;padding:0;margin:24px 0 0}
+.contact-links a{display:inline-block;padding:12px 22px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;color:var(--ink)}
+.contact-links a:hover{border-color:var(--accent);color:var(--accent)}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px clamp(20px,5vw,64px);border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer p{margin:0}
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
+.reveal.in{opacity:1;transform:none}
+#toTop{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:6}
+#toTop.show{opacity:1;pointer-events:auto}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:56px}.topology{max-width:420px}.cols,.grid{grid-template-columns:1fr}.timeline li{grid-template-columns:1fr}.timeline .when{grid-row:auto}.stats{grid-template-columns:repeat(2,1fr)}.projects .featured{grid-column:auto}.cred-grid{grid-template-columns:1fr}.site-head nav{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.grid article{transition:none}}
+.framework{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}.framework span{border:1px solid currentColor;border-radius:999px;padding:.35rem .8rem;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+</style>
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Isuru Senavirathna","jobTitle":"Cisco Instructor","description":"Cisco Instructor and network infrastructure specialist in Sri Lanka; Core Founder of Cyber Craft Digital Academy.","worksFor":{"@type":"Organization","name":"Vocational Training Authority of Sri Lanka"},"address":{"@type":"PostalAddress","addressCountry":"LK"},"url":"https://isurusenavirathne.github.io/Isuru-Senavirathna-Portfolio/","sameAs":["https://github.com/Isurusenavirathne","https://www.linkedin.com/in/isuru-senavirathna-920760181/","https://www.credly.com/users/isuru-senavirathna"],"knowsAbout":["Cisco Networking","Network Infrastructure","CCTV Systems","Technical Education","Embedded Systems"]}</script>
 </head>
@@ -25,8 +94,7 @@
 <header class="site-head">
   <a class="brand" href="#home">Isuru Senavirathna</a>
   <nav aria-label="Primary">
-    <a href="#about">About</a><a href="#cisco-education">Cisco Education</a><a href="#experience">Experience</a>
-    <a href="#projects">Projects</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#journey">Journey</a><a href="#cisco-education">Education</a><a href="#expertise">Engineering</a><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
   </nav>
   <button id="themeBtn" type="button" aria-label="Toggle colour theme">◐</button>
 </header>
@@ -67,6 +135,19 @@
     <li><strong>NVQ 4 &amp; 5</strong><span>Qualifications completed</span></li>
     <li><strong>2</strong><span>Languages taught in — Sinhala &amp; English</span></li>
   </ul>
+<div class="framework" aria-label="How the work connects"><span>Understand</span><span>Experiment</span><span>Build</span><span>Teach</span><span>Share</span><span>Improve</span></div>
+  <div class="cols"><p><strong>The Educator.</strong> I explain complex systems, develop learning materials and practical exercises, and help trainees build real competency at the bench — not just memorised definitions.</p>
+  <p><strong>The Builder.</strong> I develop software, integrate hardware, design infrastructure and create practical tools, then bring what I learn back into the classroom.</p></div>
+</section>
+
+<section id="journey" class="section reveal">
+  <p class="eyebrow">Journey</p><h2>How the disciplines connected</h2>
+  <ol class="timeline">
+    <li><p class="when">Education</p><h3>NVQ Level 4 &amp; Level 5</h3><p>Computer Hardware and Network Technician (NVQ 4), then Diploma in ICT (NVQ 5), with CCNA and CCNP academic learning along the way.</p></li>
+    <li><p class="when">Dec 2024 — Jul 2026</p><h3>Senior ICT Technician — FT(Soft) (Pvt) Ltd</h3><p>Firewalls, cloud, CCTV and client sites. A VBScript automation case study: repetitive client documentation cut from 30–45 minutes to seconds.</p></li>
+    <li><p class="when">Present</p><h3>Cisco Instructor — VTA, Narahenpita</h3><p>Teaching Computer Systems and Network Technician (NVQ 4) including Cisco IT Essentials, and developing bilingual teaching resources and assessment documentation.</p></li>
+    <li><p class="when">Ventures</p><h3>Cyber Craft Digital Academy · KS Master Technologies</h3><p>Core Founder of Cyber Craft; independent IT services through KS Master Technologies. Earlier, media-team creative work at Brookside (historical).</p></li>
+  </ol>
 </section>
 
 <section id="cisco-education" class="section reveal">
@@ -80,6 +161,13 @@
     <article class="reveal"><h3>Through Cyber Craft</h3><p>Self-paced and instructor-led technical training developed at Cyber Craft Digital Academy across CCNA, CCNP, DevOps, CyberOps, Network Defence and Network Security. Current course availability is confirmed on enquiry.</p></article>
   </div>
   <p class="note">Interested in Cisco training, instructor development, or institutional collaboration? <a href="#contact">Start with the contact options below</a> and mention which one applies.</p>
+</section>
+
+<section id="knowledge" class="section reveal">
+  <p class="eyebrow">Knowledge I Build and Share</p><h2>Teaching materials as engineering work</h2>
+  <div class="cols"><p>Student handbooks, hardware and networking notes, NVQ teaching materials, practical exercise sheets, assessment checklists, lesson plans and laboratory exercises — bilingual English–Sinhala where trainees need it.</p>
+  <p>Education development at VTA includes NVQ course documentation, National Competency Standards alignment, practical task development and equipment and laboratory planning. This is presented as development work, not a formally published national curriculum.</p></div>
+  <p class="note">Philosophy: understand how systems work, experiment, learn through building, troubleshoot in the real world, document, and share.</p>
 </section>
 
 <section id="experience" class="section reveal">
@@ -119,6 +207,15 @@
   </div>
 </section>
 
+<section id="lab" class="section reveal">
+  <p class="eyebrow">Lab / Experiments &amp; Discoveries</p><h2>Experiments, prototypes, lessons</h2>
+  <div class="grid">
+    <article class="reveal"><h3>Hardware Experiments</h3><p>ESP32 boards, SPI TFT displays, expansion modules, soldering and component-level fault investigation.</p></article>
+    <article class="reveal"><h3>Software Prototypes</h3><p>Planning tools, automation scripts and Android input-method work, iterated against real use.</p></article>
+    <article class="reveal"><h3>Creative Technology</h3><p>Visual communication, poster and educational content design, digital media and AI-assisted creative experimentation with tools such as Canva, Gemini, Leonardo, Google Flow and Antigravity — tools I use, not certifications.</p></article>
+  </div>
+</section>
+
 <section id="credentials" class="section reveal">
   <p class="eyebrow">Credentials</p>
   <h2>Qualifications &amp; recognition</h2>
@@ -130,15 +227,15 @@
       <li><strong>CCNA &amp; CCNP Academic Certificates</strong><span>Cisco academic learning — academic certificates, not professional certifications</span></li>
     </ul>
     <ul class="cred">
-      <li><strong>CGSP-CCTV</strong><span>Hikvision Certified General Security Professional · Valid through May 2031</span></li>
-      <li><strong>CGSA — Access Control</strong><span>Hikvision Certified General Security Associate · Valid until November 2030</span></li>
-      <li><strong>HCSA-LED</strong><span>Hikvision Certified Security Associate · Valid through May 2028</span></li>
+      <li><strong>CGSP-CCTV</strong><span>Hikvision Certified General Security Professional · Valid through May 2031 · Ref CGSP-052026-0094-07-1200</span></li>
+      <li><strong>CGSA — Access Control</strong><span>Hikvision Certified General Security Associate · Valid until November 2030 · Ref CGSA-112025-0094-02-1535</span></li>
+      <li><strong>HCSA-LED</strong><span>Hikvision Certified Security Associate · Valid through May 2028 · Ref HCSA-052026-0094-04-3337</span></li>
     </ul>
   </div>
 </section>
 
 <section id="cyber-craft" class="section reveal">
-  <p class="eyebrow">Cyber Craft Digital Academy</p>
+  <p class="eyebrow">Ventures — Cyber Craft Digital Academy</p>
   <h2>Training built around practical skill</h2>
   <div class="cols">
     <p>Cyber Craft Digital Academy is the training initiative I co-founded to make Cisco-related and technical education more practical: self-paced learning for independent learners, instructor-led programmes for structured progress, and course content grounded in lab work.</p>
@@ -167,6 +264,6 @@
   <p>© <span id="year">2026</span> Isuru Senavirathna · Sri Lanka</p>
   <p class="foot-note">Networking · Infrastructure · Education</p>
 </footer>
-<script src="js/main.js" defer></script>
+<script>/* Inlined; source of truth: js/main.js (keep in sync) */(()=>{'use strict';const r=document.documentElement,b=document.getElementById('themeBtn');if(b)b.addEventListener('click',()=>{const n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}});const y=document.getElementById('year');if(y)y.textContent=String(new Date().getFullYear());const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const io=(!reduce&&'IntersectionObserver'in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px 15% 0px'}):null;document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));const t=document.getElementById('toTop');if(t){let tick=false,shown=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const s=scrollY>600;if(s!==shown){shown=s;t.classList.toggle('show',s)}})},{passive:true});t.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}))}})();</script>
 </body>
 </html>
