@@ -41,3 +41,15 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 footer p{margin:0}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.topology{max-width:420px}.cols,.grid{grid-template-columns:1fr}.timeline li{grid-template-columns:1fr}.timeline .when{grid-row:auto}.stats{grid-template-columns:1fr}.site-head nav{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Isuru identity: topology blueprint / lab bench */
+.hero{position:relative;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;background-position:center;border:1px solid var(--line);border-radius:18px;padding-left:clamp(24px,4vw,48px);padding-right:clamp(24px,4vw,48px);margin-top:28px}
+.hero::before{content:"FIG. 01 — NETWORK TOPOLOGY · NVTI LAB";position:absolute;top:14px;left:20px;font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:var(--bronze)}
+.hero::after{content:"SCALE — HANDS-ON";position:absolute;bottom:14px;right:20px;font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:var(--muted)}
+.eyebrow{font-family:ui-monospace,monospace}
+.eyebrow::before{content:"// "}
+.section h2::after{content:"";display:block;width:64px;height:3px;background:var(--bronze);margin-top:16px;border-radius:2px}
+.grid article{position:relative}
+.grid article::before{content:"";position:absolute;top:0;left:24px;width:36px;height:3px;background:var(--accent);border-radius:0 0 3px 3px}
+.timeline li{position:relative;padding-left:26px}
+.timeline li::before{content:"";position:absolute;left:0;top:36px;width:11px;height:11px;border-radius:50%;border:2px solid var(--bronze);background:var(--bg)}
