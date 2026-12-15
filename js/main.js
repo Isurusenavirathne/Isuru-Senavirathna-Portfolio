@@ -1,1 +1,63 @@
-(()=>{'use strict';const r=document.documentElement,b=document.getElementById('themeBtn');if(b)b.addEventListener('click',()=>{const n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}});const y=document.getElementById('year');if(y)y.textContent=String(new Date().getFullYear());const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const io=(!reduce&&'IntersectionObserver'in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px 15% 0px'}):null;document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));const t=document.getElementById('toTop');if(t){let tick=false,shown=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const s=scrollY>600;if(s!==shown){shown=s;t.classList.toggle('show',s)}})},{passive:true});t.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}))}document.querySelectorAll('.grid').forEach(g=>[...g.children].forEach((el,i)=>el.style.setProperty('--d',(i%3)*90+'ms')));document.querySelectorAll('.timeline,.stats,.framework').forEach(g=>[...g.children].forEach((el,i)=>el.style.setProperty('--i',i)));setInterval(()=>document.querySelectorAll('.reveal.in:not(.done)').forEach(el=>setTimeout(()=>el.classList.add('done'),900)),600);const prog=document.getElementById('progress');if(prog&&!reduce){let pt=false;const upd=()=>{const h=document.documentElement;const max=h.scrollHeight-innerHeight;prog.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')'};addEventListener('scroll',()=>{if(pt)return;pt=true;requestAnimationFrame(()=>{pt=false;upd()})},{passive:true});upd()}if(reduce){const svg=document.querySelector('.topology');if(svg&&svg.pauseAnimations)svg.pauseAnimations()}if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.grid article').forEach(card=>{let raf=0;card.addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='translateY(-4px) perspective(800px) rotateX('+(-y*3).toFixed(2)+'deg) rotateY('+(x*3).toFixed(2)+'deg)'})});card.addEventListener('pointerleave',()=>{card.style.transform=''})})}const stats=document.querySelector('.stats');if(stats&&!reduce&&'IntersectionObserver'in window){const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;cio.disconnect();stats.querySelectorAll('strong').forEach(s=>{const n=parseInt(s.textContent,10);if(!n||String(n)!==s.textContent.trim())return;const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/800);s.textContent=String(Math.round(n*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})})},{threshold:.4});cio.observe(stats)}})();
+(()=>{'use strict';
+document.documentElement.classList.add('js');
+const r=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Theme */
+const tb=document.getElementById('themeBtn');
+const syncThemeBtn=()=>{if(tb)tb.setAttribute('aria-label',r.dataset.theme==='dark'?'Switch to light theme':'Switch to dark theme')};
+syncThemeBtn();
+if(tb)tb.addEventListener('click',()=>{const cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const n=cur==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}syncThemeBtn()});
+/* Mobile menu */
+const mb=document.getElementById('menuBtn'),nav=document.getElementById('primaryNav');
+if(mb&&nav){const close=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+  mb.addEventListener('click',()=>{const open=nav.classList.toggle('open');mb.setAttribute('aria-expanded',String(open));
+    if(open){const f=nav.querySelector('a');if(f)f.focus()}});
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();mb.focus()}});
+  document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.target.closest('.site-head'))close()})}
+/* Year */
+const y=document.getElementById('year');if(y)y.textContent=String(new Date().getFullYear());
+/* Reveal */
+const io=(!reduce&&'IntersectionObserver'in window)?new IntersectionObserver(es=>{es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px 8% 0px'}):null;
+document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+/* Scroll progress + back to top (single rAF handler) */
+const prog=document.getElementById('progress'),toTop=document.getElementById('toTop');let tick=false;
+const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;
+  if(prog&&!reduce){const h=document.documentElement,max=h.scrollHeight-innerHeight;
+    prog.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')'}
+  if(toTop)toTop.classList.toggle('show',scrollY>600);
+  document.querySelectorAll('.timeline li').forEach(li=>{
+    li.classList.toggle('reached',li.getBoundingClientRect().top<innerHeight*.72)})})};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(toTop)toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+/* Scrollspy */
+const navLinks=[...document.querySelectorAll('#primaryNav a[href^="#"]')];
+if(navLinks.length&&'IntersectionObserver'in window){const byId=new Map(navLinks.map(a=>[a.hash.slice(1),a]));
+  const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+    navLinks.forEach(a=>a.removeAttribute('aria-current'));const a=byId.get(e.target.id);
+    if(a)a.setAttribute('aria-current','true')})},{rootMargin:'-35% 0px -58% 0px'});
+  byId.forEach((a,id)=>{const el=document.getElementById(id);if(el)spy.observe(el)})}
+/* Pause SVG packets for reduced motion */
+if(reduce){const svg=document.querySelector('.topology');if(svg&&svg.pauseAnimations)svg.pauseAnimations()}
+/* Contact form — honest static behaviour: composes a WhatsApp message; nothing is
+   sent by this site itself and no delivery is claimed. */
+const cf=document.getElementById('contactForm');
+if(cf){const st=document.getElementById('formStatus');
+  const build=()=>{const d=new FormData(cf);
+    return 'Hello Isuru,\n\nName: '+String(d.get('name')||'').trim()+'\nEmail: '+
+      String(d.get('email')||'').trim()+'\nSubject: '+String(d.get('subject')||'')+
+      '\n\n'+String(d.get('message')||'').trim()};
+  const valid=()=>{let ok=true,first=null;
+    cf.querySelectorAll('[required]').forEach(f=>{const bad=!f.value.trim()||
+      (f.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()));
+      f.setAttribute('aria-invalid',bad?'true':'false');if(bad){ok=false;first=first||f}});
+    if(!ok){st.textContent='Please complete the highlighted fields with a valid email.';first.focus()}return ok};
+  cf.addEventListener('submit',e=>{e.preventDefault();if(!valid())return;
+    st.textContent='Opening WhatsApp with your message — press send there to deliver it.';
+    window.open('https://wa.me/94775775359?text='+encodeURIComponent(build()),'_blank','noopener')});
+  const cp=document.getElementById('copyMsg');
+  if(cp)cp.addEventListener('click',async()=>{if(!valid())return;
+    try{await navigator.clipboard.writeText(build());st.textContent='Message copied — paste it anywhere to send.'}
+    catch(e){st.textContent='Copy failed in this browser; use Send via WhatsApp instead.'}})}
+})();
