@@ -43,6 +43,17 @@ if('IntersectionObserver'in window){const tio=new IntersectionObserver(es=>{es.f
   {rootMargin:'0px 0px -28% 0px'});tlItems.forEach(li=>tio.observe(li))}
 else tlItems.forEach(li=>li.classList.add('reached'));
 if(toTop)toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+/* Stats counter — numeric stats count up once when visible */
+const counters=[...document.querySelectorAll('[data-count]')];
+const runCounter=el=>{const target=Number(el.dataset.count);if(!Number.isFinite(target))return;
+  if(reduce){el.textContent=String(target);return}
+  const dur=1100,t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+    el.textContent=String(Math.round(target*e));if(p<1)requestAnimationFrame(step)};
+  el.textContent='0';requestAnimationFrame(step)};
+if(counters.length&&'IntersectionObserver'in window){const cio=new IntersectionObserver(es=>{es.forEach(e=>{
+  if(e.isIntersecting){runCounter(e.target);cio.unobserve(e.target)}})},{threshold:.4});
+  counters.forEach(el=>cio.observe(el))}
 /* Scrollspy */
 const navLinks=[...document.querySelectorAll('#primaryNav a[href^="#"]')];
 if(navLinks.length&&'IntersectionObserver'in window){const byId=new Map(navLinks.map(a=>[a.hash.slice(1),a]));
