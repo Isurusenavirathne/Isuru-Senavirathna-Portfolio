@@ -604,3 +604,22 @@ main{counter-reset:secnum}
   .btn{transform:none}
 }
 @media print{.marquee,.mobile-dock{display:none!important}}
+
+/* Audit fixes 2026-12-29: compact hero panel, readable diagram, dock clearance */
+.hero{align-items:start}
+.panel{padding:28px}
+.panel h2{font-size:29px;margin:12px 0 10px}
+.course{margin-top:18px;padding:16px 18px}
+.netbox{margin-top:18px;padding:14px 14px 10px}
+.netbox .topology text{font-size:17px}
+@media(max-width:640px){
+  body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  html{scroll-padding-bottom:112px}
+  .mobile-dock{bottom:calc(10px + env(safe-area-inset-bottom))}
+  .site-footer{padding-bottom:12px}
+  .contact-form{margin-bottom:8px}
+  .form-actions .btn{flex:1 1 100%;justify-content:center}
+  .netbox .topology text{font-size:16px}
+}
+
+@media(max-width:640px){#toTop{display:none!important}}

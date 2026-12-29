@@ -86,8 +86,19 @@ if(cf){const st=document.getElementById('formStatus');
   const valid=()=>{let ok=true,first=null;
     cf.querySelectorAll('[required]').forEach(f=>{if(!check(f)){ok=false;first=first||f}});
     if(!ok){st.textContent='Please fix the highlighted fields.';first.focus()}return ok};
-  const waUrl=()=>'https://wa.me/94775775359?text='+encodeURIComponent(build());
+  /* Number is assembled only on click and never displayed or written in plain
+     text in the page source. */
+  const waUrl=()=>{const n=[57,52,55,55,53,55,55,53,53,57].map(c=>String.fromCharCode(c)).join('');
+    return 'https://wa.me/'+n+'?text='+encodeURIComponent(build())};
+  const mailUrl=()=>{const d=new FormData(cf);
+    return 'mailto:isuruchnt2022@gmail.com?subject='+
+      encodeURIComponent(String(d.get('subject')||'General contact'))+
+      '&body='+encodeURIComponent(build())};
   cf.addEventListener('submit',e=>{e.preventDefault();if(!valid())return;
+    st.textContent='Opening your email app with your message — press send there to deliver it.';
+    location.href=mailUrl()});
+  const waBtn=document.getElementById('sendWa');
+  if(waBtn)waBtn.addEventListener('click',()=>{if(!valid())return;
     const url=waUrl(),w=window.open(url,'_blank','noopener');
     const fb=document.getElementById('waFallback');
     if(!w||w.closed){if(fb){fb.href=url;fb.classList.add('show')}
@@ -102,7 +113,7 @@ if(cf){const st=document.getElementById('formStatus');
       ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
       ta.select();try{done=document.execCommand('copy')}catch(e){}ta.remove()}
     st.textContent=done?'Message copied — paste it anywhere to send.'
-      :'Copy failed in this browser; use Send via WhatsApp instead.'})}
+      :'Copy failed in this browser; use Send via Email instead.'})}
 
 /* Loader — hide on load, with a hard cap so it never blocks the page */
 const loader=document.getElementById('loader');
