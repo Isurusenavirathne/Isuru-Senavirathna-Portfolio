@@ -90,11 +90,19 @@ ul,ol{margin:0;padding:0;list-style:none}
 :root[data-theme="dark"] #themeBtn .ico-sun{display:block}
 :root[data-theme="dark"] #themeBtn .ico-moon{display:none}
 #themeBtn:hover,#menuBtn:hover{border-color:var(--accent);color:var(--accent)}
-.burger{display:grid;gap:5px;width:20px}
+/* Hamburger — three staggered lines that equalise into an X */
+#menuBtn{border-radius:14px;background:var(--dark);color:var(--gold);
+  border-color:rgba(212,183,125,.45);box-shadow:0 10px 24px rgba(41,37,31,.16)}
+#menuBtn:hover{border-color:var(--gold);color:var(--gold-hover)}
+.burger{display:grid;gap:5px;width:22px;justify-items:end}
 .burger span{display:block;height:2px;border-radius:2px;background:currentColor;
-  transition:transform .3s var(--ease),opacity .2s var(--ease)}
+  transition:transform .32s var(--ease),opacity .2s var(--ease),width .32s var(--ease)}
+.burger span:nth-child(1){width:22px}
+.burger span:nth-child(2){width:14px}
+.burger span:nth-child(3){width:18px}
+#menuBtn.open .burger span{width:22px}
 #menuBtn.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-#menuBtn.open .burger span:nth-child(2){opacity:0}
+#menuBtn.open .burger span:nth-child(2){opacity:0;transform:scaleX(0)}
 #menuBtn.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* Layout */
@@ -297,15 +305,45 @@ main{display:block;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 @media(max-width:860px){
   .site-head{gap:14px;padding-top:14px;padding-bottom:14px}
   .js #menuBtn{display:grid;margin-left:auto}
-  .site-head nav{display:none;order:3;flex-basis:100%;flex-direction:column;align-items:stretch;
-    gap:2px;margin:6px 0 4px;padding:12px;background:var(--surface);
-    border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-sm)}
-  .site-head nav.open{display:flex}
-  .site-head nav a{padding:13px 16px;font-size:16px;border-radius:12px}
-  .site-head nav a::after{display:none}
-  .site-head nav a:hover,.site-head nav a[aria-current="true"]{background:var(--surface-2)}
-  .site-head nav a.nav-cta{justify-content:center;margin:8px 0 0;padding:14px 16px}
-  .site-head nav a.nav-cta:hover{background:var(--dark-surface)}
+  /* Dropdown — black numbered panel, staggered links (palette preserved) */
+  .site-head nav{order:3;flex-basis:100%;flex-direction:column;align-items:stretch;
+    counter-reset:navlink;gap:0;margin:10px 0 6px;padding:14px 18px 18px;
+    background:var(--dark);border:1px solid rgba(212,183,125,.35);border-radius:24px;
+    box-shadow:0 30px 60px rgba(41,37,31,.28)}
+  .js .site-head nav{max-height:0;margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0;
+    opacity:0;visibility:hidden;overflow:hidden;transform:translateY(-10px);
+    transition:max-height .45s var(--ease),opacity .3s var(--ease),transform .4s var(--ease),
+      margin .4s var(--ease),padding .4s var(--ease),visibility 0s linear .45s}
+  .js .site-head nav.open{max-height:560px;margin-top:10px;margin-bottom:6px;
+    padding-top:14px;padding-bottom:18px;opacity:1;visibility:visible;transform:none;
+    transition:max-height .5s var(--ease),opacity .3s var(--ease),transform .45s var(--ease),
+      margin .4s var(--ease),padding .4s var(--ease)}
+  .site-head nav a{counter-increment:navlink;gap:16px;padding:15px 6px;font-size:19px;
+    font-weight:750;letter-spacing:-.02em;color:var(--dark-ink);border-radius:0;
+    border-bottom:1px solid rgba(212,183,125,.18)}
+  .site-head nav a::before{content:"0" counter(navlink);font-family:var(--mono);
+    font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold)}
+  .site-head nav a::after{content:"→";position:static;margin-left:auto;width:auto;height:auto;
+    background:none;font-size:17px;color:var(--gold);transform:translateX(-4px);opacity:.55;
+    transition:transform .25s var(--ease),opacity .25s var(--ease)}
+  .js .site-head nav a{opacity:0;transform:translateY(10px);
+    transition:opacity .3s var(--ease),transform .4s var(--ease),color .2s var(--ease)}
+  .js .site-head nav.open a{opacity:1;transform:none}
+  .js .site-head nav.open a:nth-child(1){transition-delay:.05s}
+  .js .site-head nav.open a:nth-child(2){transition-delay:.1s}
+  .js .site-head nav.open a:nth-child(3){transition-delay:.15s}
+  .js .site-head nav.open a:nth-child(4){transition-delay:.2s}
+  .js .site-head nav.open a:nth-child(5){transition-delay:.25s}
+  .js .site-head nav.open a:nth-child(6){transition-delay:.3s}
+  .site-head nav a:hover,.site-head nav a[aria-current="true"]{color:var(--gold)}
+  .site-head nav a:hover::after,.site-head nav a[aria-current="true"]::after{
+    transform:none;opacity:1}
+  .site-head nav a.nav-cta{justify-content:center;margin:16px 0 0;padding:15px 16px;
+    background:var(--gold);color:var(--dark);border-bottom:0;border-radius:999px;font-size:16px}
+  .site-head nav a.nav-cta::before{content:none}
+  .site-head nav a.nav-cta::after{display:none}
+  .site-head nav a.nav-cta:hover{background:var(--gold-hover);color:var(--dark)}
+  .site-head nav a.nav-cta[aria-current="true"]{background:var(--gold);color:var(--dark)}
   .hero{grid-template-columns:1fr;padding-top:48px;gap:40px}
   .hero h1{font-size:clamp(44px,12vw,56px)}
   .panel{padding:28px 24px}
