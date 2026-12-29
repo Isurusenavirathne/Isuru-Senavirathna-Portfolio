@@ -623,3 +623,53 @@ main{counter-reset:secnum}
 }
 
 @media(max-width:640px){#toTop{display:none!important}}
+
+/* Grain texture + hover reveal + sticky cards (palette preserved) */
+/* Grain — fine paper-like noise over the cream/black, never over text contrast */
+body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px}
+:root[data-theme="dark"] body::before{opacity:.07}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{opacity:.07}}
+/* Sticky cards — projects stack as a deck while scrolling (desktop + mobile) */
+.grid.projects{display:block;max-width:940px}
+.grid.projects article{position:sticky;top:104px;margin-bottom:28px;
+  box-shadow:0 18px 44px rgba(41,37,31,.12)}
+.grid.projects article:nth-child(2){top:116px}
+.grid.projects article:nth-child(3){top:128px}
+.grid.projects article:nth-child(4){top:140px}
+.grid.projects article:nth-child(5){top:152px}
+.grid.projects article:nth-child(6){top:164px}
+.grid.projects article:last-child{margin-bottom:0}
+/* Hover reveal — gold sheen sweeps the visual, caption + links rise in.
+   Touch and keyboard keep everything visible (focus-within matches hover). */
+.grid.projects article{overflow:hidden}
+.grid.projects .concept{isolation:isolate}
+.grid.projects .concept svg{transition:transform .45s var(--ease),filter .45s var(--ease)}
+@media(hover:hover) and (pointer:fine){
+  .grid.projects .concept::before{transition:opacity .45s var(--ease)}
+  .grid.projects article .links{opacity:.55;transform:translateY(4px);
+    transition:opacity .35s var(--ease),transform .35s var(--ease)}
+  .grid.projects article:hover .links,.grid.projects article:focus-within .links{opacity:1;transform:none}
+  .grid.projects article:hover .concept svg,.grid.projects article:focus-within .concept svg{
+    transform:scale(1.07) translateY(-3px);filter:drop-shadow(0 10px 20px rgba(212,183,125,.35))}
+  .grid.projects article:hover{border-color:var(--accent);box-shadow:0 26px 56px rgba(41,37,31,.18)}
+  #expertise .grid article{position:relative;overflow:hidden}
+  #expertise .grid article::after{content:"";position:absolute;inset:auto -30% -55% auto;width:220px;height:220px;
+    border-radius:50%;background:radial-gradient(circle,var(--sel) 0%,transparent 68%);
+    opacity:0;transform:scale(.7);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
+  #expertise .grid article:hover::after,#expertise .grid article:focus-within::after{opacity:1;transform:scale(1)}
+}
+@media(max-width:640px){
+  .grid.projects article{top:84px;margin-bottom:20px}
+  .grid.projects article:nth-child(2){top:92px}
+  .grid.projects article:nth-child(3){top:100px}
+  .grid.projects article:nth-child(4){top:108px}
+  .grid.projects article:nth-child(5){top:116px}
+  .grid.projects article:nth-child(6){top:124px}
+}
+@media (prefers-reduced-motion:reduce){
+  .grid.projects article{position:static}
+  .grid.projects article .links{opacity:1;transform:none}
+}
+@media print{body::before{display:none!important}.grid.projects article{position:static;box-shadow:none}}
