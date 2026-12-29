@@ -375,3 +375,27 @@ main{display:block;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
   #menuBtn{width:42px;height:42px}
   .hero h1{font-size:clamp(38px,11.5vw,52px)}
 }
+
+/* Hero network diagram box (instead of a terminal) */
+.netbox{margin:28px 0 0;background:var(--dark-surface);border:1px solid #292929;border-radius:20px;padding:18px 18px 14px;color:var(--gold)}
+.netbox-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.netbox-title{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-hover)}
+.netbox-status{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A8A8A8}
+.netbox-status i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,183,125,.18);animation:netpulse 2.4s ease-in-out infinite}
+@keyframes netpulse{0%,100%{box-shadow:0 0 0 3px rgba(212,183,125,.20)}50%{box-shadow:0 0 0 7px rgba(212,183,125,.05)}}
+.netbox .topology{display:block;width:100%;height:auto}
+.net-bg{stroke:rgba(212,183,125,.22)}
+.net-links path{stroke:var(--gold);stroke-width:1.4;opacity:.55;stroke-dasharray:5 5;animation:netflow 1.6s linear infinite}
+@keyframes netflow{to{stroke-dashoffset:-10}}
+.net-node{fill:#1C1C1C;stroke:var(--gold);stroke-width:1.6}
+.net-node path{stroke:var(--gold-hover);stroke-width:1.6;stroke-linecap:round}
+.net-node circle{fill:var(--gold)}
+.net-node.wan circle:first-child,.net-node.ap circle:first-child{fill:#1C1C1C}
+.net-node.core-node{fill:var(--gold)}
+.net-node.core-node path{stroke:var(--dark)}
+.net-node.core-node circle{fill:var(--dark)}
+.netbox .topology text{fill:var(--gold);font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.12em}
+.netbox .packet{fill:var(--gold-hover)}
+.net-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.net-legend span{border:1px solid rgba(212,183,125,.35);border-radius:999px;padding:5px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+@media(max-width:560px){.netbox{padding:14px 12px 12px}.netbox .topology text{font-size:14px}}

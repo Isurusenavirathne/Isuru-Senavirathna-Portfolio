@@ -60,14 +60,39 @@ document.documentElement.classList.add('js');try{var t=localStorage.getItem('the
     <h2>Computer Systems and Network Technician</h2>
     <p>NVQ Level 4 · Vocational Training Authority, Narahenpita</p>
     <div class="course"><strong>Cisco IT Essentials</strong><span>Hardware, networking, practical training and assessment documentation.</span></div>
-    <figure class="hero-fig"><svg class="topology" viewBox="0 0 520 420" role="img" aria-label="Abstract network topology diagram">
-    <g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55">
-      <path d="M260 70 L110 160 L70 300 L200 360 L350 350 L450 260 L420 120 Z"/>
-      <path d="M260 70 L260 210 L110 160 M260 210 L420 120 M260 210 L70 300 M260 210 L350 350 M260 210 L450 260"/>
-    </g>
-    <g fill="currentColor"><circle cx="260" cy="70" r="7"/><circle cx="110" cy="160" r="5"/><circle cx="420" cy="120" r="5"/><circle cx="70" cy="300" r="5"/><circle cx="450" cy="260" r="5"/><circle cx="200" cy="360" r="5"/><circle cx="350" cy="350" r="5"/></g>
-    <circle cx="260" cy="210" r="13" class="core"/><text x="260" y="192" text-anchor="middle">CORE</text><text x="260" y="52" text-anchor="middle">WAN</text><text x="110" y="140" text-anchor="middle">AP</text><text x="420" y="102" text-anchor="middle">CAM</text><text x="70" y="330" text-anchor="middle">SW</text><text x="450" y="292" text-anchor="middle">NVR</text><circle class="halo" cx="260" cy="210" r="26" fill="none" stroke="currentColor" opacity=".4"/><circle class="packet" r="4.5"><animateMotion dur="8s" repeatCount="indefinite" path="M260 210 L420 120 L450 260 L350 350 L200 360 L70 300 L110 160 L260 70 L260 210"/></circle><circle class="packet" r="3" opacity=".65"><animateMotion dur="8s" begin="-4s" repeatCount="indefinite" path="M260 210 L110 160 L70 300 L200 360 L350 350 L450 260 L420 120 L260 70 L260 210"/></circle>
-  </svg><figcaption>Fig. 01 — Abstract network topology · decorative illustration</figcaption></figure>
+    <figure class="netbox">
+      <div class="netbox-head"><span class="netbox-title">Network lab</span><span class="netbox-status"><i aria-hidden="true"></i>Topology</span></div>
+      <svg class="topology" viewBox="0 0 520 400" role="img" aria-label="Network diagram: internet through a router and firewall to a core switch, connecting a wireless access point, computer, camera, recorder and server">
+        <defs>
+          <pattern id="netgrid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="currentColor" stroke-width=".6" opacity=".14"/></pattern>
+        </defs>
+        <rect class="net-bg" x="1" y="1" width="518" height="398" rx="16" fill="url(#netgrid)"/>
+        <g class="net-links" fill="none">
+          <path d="M260 58 V104"/><path d="M260 142 V196"/>
+          <path d="M226 222 L104 262"/><path d="M246 238 L206 318"/>
+          <path d="M274 238 L330 318"/><path d="M294 222 L414 262"/>
+          <path d="M104 262 L206 318" opacity=".35"/><path d="M414 262 L330 318" opacity=".35"/>
+        </g>
+        <g class="net-node wan"><circle cx="260" cy="38" r="20"/><path d="M240 38h40M260 18c8 7 8 33 0 40M260 18c-8 7-8 33 0 40" fill="none"/></g>
+        <text x="260" y="76" text-anchor="middle">WAN</text>
+        <g class="net-node box"><rect x="216" y="104" width="88" height="38" rx="10"/><path d="M232 123h56M244 114v18M260 114v18M276 114v18" fill="none"/></g>
+        <text x="260" y="162" text-anchor="middle">ROUTER · FIREWALL</text>
+        <g class="net-node core-node"><rect x="202" y="196" width="116" height="46" rx="12"/><path d="M222 212h76M222 228h76" fill="none"/><circle cx="232" cy="212" r="3"/><circle cx="232" cy="228" r="3"/></g>
+        <text x="260" y="262" text-anchor="middle">CORE SWITCH</text>
+        <g class="net-node ap"><circle cx="104" cy="262" r="17"/><path d="M92 268a17 17 0 0 1 24 0M97 274a9 9 0 0 1 14 0" fill="none"/><circle cx="104" cy="279" r="2.4"/></g>
+        <text x="104" y="300" text-anchor="middle">AP</text>
+        <g class="net-node"><rect x="182" y="318" width="48" height="32" rx="5"/><path d="M196 362h20M206 350v12" fill="none"/></g>
+        <text x="206" y="382" text-anchor="middle">PC</text>
+        <g class="net-node"><rect x="306" y="318" width="48" height="32" rx="5"/><path d="M318 334h24M318 342h16" fill="none"/></g>
+        <text x="330" y="382" text-anchor="middle">SERVER</text>
+        <g class="net-node"><rect x="390" y="246" width="48" height="32" rx="6"/><circle cx="414" cy="262" r="8" fill="none"/><circle cx="414" cy="262" r="3"/></g>
+        <text x="414" y="300" text-anchor="middle">CAMERA · NVR</text>
+        <circle class="packet" r="4.5"><animateMotion dur="6s" repeatCount="indefinite" path="M260 58 V196 L104 262"/></circle>
+        <circle class="packet" r="3.5" opacity=".7"><animateMotion dur="6s" begin="-2s" repeatCount="indefinite" path="M206 318 L260 219 L414 262"/></circle>
+        <circle class="packet" r="3.5" opacity=".7"><animateMotion dur="6s" begin="-4s" repeatCount="indefinite" path="M330 318 L260 219 V104"/></circle>
+      </svg>
+      <figcaption class="net-legend"><span>Routing</span><span>Switching</span><span>Wireless</span><span>CCTV</span></figcaption>
+    </figure>
   </aside>
 </section>
 <ul class="stats hero-stats" aria-label="Highlights">
