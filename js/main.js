@@ -10,10 +10,10 @@ try{if(!localStorage.getItem('theme'))matchMedia('(prefers-color-scheme: dark)')
   .addEventListener('change',e=>{r.dataset.theme=e.matches?'dark':'light';syncThemeBtn()})}catch(e){}
 /* Mobile menu */
 const mb=document.getElementById('menuBtn'),nav=document.getElementById('primaryNav');
-if(mb&&nav){const ico=document.getElementById('menuIco');
+if(mb&&nav){
   const sync=open=>{mb.setAttribute('aria-expanded',String(open));
-    mb.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
-    if(ico)ico.textContent=open?'✕':'☰'};
+    mb.classList.toggle('open',open);
+    mb.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')};
   const close=()=>{nav.classList.remove('open');sync(false)};
   mb.addEventListener('click',()=>{const open=nav.classList.toggle('open');sync(open);
     if(open){const f=nav.querySelector('a');if(f)f.focus()}});
@@ -32,6 +32,7 @@ const prog=document.getElementById('progress'),toTop=document.getElementById('to
 let maxScroll=0;const measure=()=>{maxScroll=document.documentElement.scrollHeight-innerHeight};
 measure();addEventListener('resize',measure,{passive:true});
 const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;
+  const head=document.getElementById('siteHead');if(head)head.classList.toggle('scrolled',scrollY>24);
   const ratio=maxScroll>0?Math.min(1,Math.max(0,scrollY/maxScroll)):0;if(prog)prog.style.transform='scaleX('+ratio+')';if(railPacket&&!reduce)railPacket.style.transform='translateY('+(ratio*(innerHeight-180))+'px)';
   if(toTop){const show=scrollY>600;toTop.classList.toggle('show',show);
     toTop.tabIndex=show?0:-1;toTop.setAttribute('aria-hidden',String(!show))}})};
