@@ -43,20 +43,24 @@ document.documentElement.classList.add('js');try{var t=localStorage.getItem('the
   <button id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav"><span aria-hidden="true" id="menuIco">☰</span></button>
   <button id="themeBtn" type="button" aria-label="Switch to dark theme"><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></button>
 </header>
-<div class="packet-rail" aria-hidden="true"><span class="rail-line"></span><span class="rail-packet" id="railPacket"></span></div>
 <main id="main">
 <section class="hero" id="home">
   <div class="hero-copy">
-    <p class="eyebrow">Cisco Instructor · Network &amp; Infrastructure · Sri Lanka</p>
-    <h1>Understanding systems. Teaching people to build them.</h1>
-    <p class="lede"><strong>Isuru Senavirathna</strong> — Technical Instructor and Infrastructure Practitioner focused on networking, IT systems, cybersecurity education, and practical technology implementation.</p>
-    <div class="course-highlight"><span class="course-label">Now teaching · VTA Narahenpita</span><strong>Computer Systems and Network Technician NVQ Level 4</strong><span>Cisco Instructor · Vocational Training Authority</span></div>
-    <p class="hero-meta">Diyathalawa, Sri Lanka · Sinhala / English</p>
+    <p class="eyebrow">Technical Instructor</p>
+    <h1>Understanding systems.<br>Teaching people to build them.</h1>
+    <p class="role">Cisco Instructor · Network &amp; Infrastructure Practitioner</p>
+    <p class="lede"><strong>Isuru Senavirathna</strong> — Technical Instructor and Infrastructure Practitioner focused on networking, IT systems, cybersecurity education, and practical technology implementation. I teach at the Vocational Training Authority, Narahenpita — connecting theory to the bench through practical labs, structured troubleshooting and learning by doing.</p>
     <div class="hero-actions">
-      <a class="btn solid" href="#projects">Explore My Work</a><a class="btn" href="#contact">Contact</a>
+      <a class="btn solid" href="#projects">View projects</a><a class="btn" href="#contact">Get in touch</a>
     </div>
+    <p class="hero-meta">Diyathalawa, Sri Lanka · Sinhala / English</p>
   </div>
-  <figure class="hero-fig"><svg class="topology" viewBox="0 0 520 420" role="img" aria-label="Abstract network topology diagram">
+  <aside class="panel" aria-label="Now teaching">
+    <p class="tag">Now teaching</p>
+    <h2>Computer Systems and Network Technician</h2>
+    <p>NVQ Level 4 · Vocational Training Authority, Narahenpita</p>
+    <div class="course"><strong>Cisco IT Essentials</strong><span>Hardware, networking, practical training and assessment documentation.</span></div>
+    <figure class="hero-fig"><svg class="topology" viewBox="0 0 520 420" role="img" aria-label="Abstract network topology diagram">
     <g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55">
       <path d="M260 70 L110 160 L70 300 L200 360 L350 350 L450 260 L420 120 Z"/>
       <path d="M260 70 L260 210 L110 160 M260 210 L420 120 M260 210 L70 300 M260 210 L350 350 M260 210 L450 260"/>
@@ -64,7 +68,14 @@ document.documentElement.classList.add('js');try{var t=localStorage.getItem('the
     <g fill="currentColor"><circle cx="260" cy="70" r="7"/><circle cx="110" cy="160" r="5"/><circle cx="420" cy="120" r="5"/><circle cx="70" cy="300" r="5"/><circle cx="450" cy="260" r="5"/><circle cx="200" cy="360" r="5"/><circle cx="350" cy="350" r="5"/></g>
     <circle cx="260" cy="210" r="13" class="core"/><text x="260" y="192" text-anchor="middle">CORE</text><text x="260" y="52" text-anchor="middle">WAN</text><text x="110" y="140" text-anchor="middle">AP</text><text x="420" y="102" text-anchor="middle">CAM</text><text x="70" y="330" text-anchor="middle">SW</text><text x="450" y="292" text-anchor="middle">NVR</text><circle class="halo" cx="260" cy="210" r="26" fill="none" stroke="currentColor" opacity=".4"/><circle class="packet" r="4.5"><animateMotion dur="8s" repeatCount="indefinite" path="M260 210 L420 120 L450 260 L350 350 L200 360 L70 300 L110 160 L260 70 L260 210"/></circle><circle class="packet" r="3" opacity=".65"><animateMotion dur="8s" begin="-4s" repeatCount="indefinite" path="M260 210 L110 160 L70 300 L200 360 L350 350 L450 260 L420 120 L260 70 L260 210"/></circle>
   </svg><figcaption>Fig. 01 — Abstract network topology · decorative illustration</figcaption></figure>
+  </aside>
 </section>
+<ul class="stats hero-stats" aria-label="Highlights">
+  <li><strong>6</strong><span>Practical tools &amp; projects</span></li>
+  <li><strong>NVQ 4 &amp; 5</strong><span>Qualifications completed</span></li>
+  <li><strong>2</strong><span>Languages — Sinhala &amp; English</span></li>
+  <li><strong>VTA</strong><span>Narahenpita, Sri Lanka</span></li>
+</ul>
 
 <section id="about" class="section reveal">
   <p class="eyebrow">About</p>
@@ -73,12 +84,6 @@ document.documentElement.classList.add('js');try{var t=localStorage.getItem('the
     <p>My work sits where infrastructure meets the classroom. At Narahenpita I teach Computer Systems and Network Technician (NVQ Level 4), including Cisco IT Essentials, preparing learning materials, practical exercises and assessment documentation so trainees can learn by doing.</p>
     <p>Before teaching full-time I worked as a Senior ICT Technician, managing Sophos firewalls, cloud solutions, Windows troubleshooting and CCTV infrastructure for client sites. That field experience shapes how I teach: hands-on lab competency, structured troubleshooting, and tools that solve real installation problems.</p>
   </div>
-  <ul class="stats">
-    <li><strong>6</strong><span>Practical tools &amp; projects built</span></li>
-    <li><strong>3</strong><span>Hikvision credentials held</span></li>
-    <li><strong>NVQ 4 &amp; 5</strong><span>Qualifications completed</span></li>
-    <li><strong>2</strong><span>Languages taught in — Sinhala &amp; English</span></li>
-  </ul>
 <p class="note"><strong>Teaching materials:</strong> bilingual English–Sinhala handbooks, practical exercises, assessment checklists and lab tasks. <strong>Future learning:</strong> advanced networking, cloud security, cryptography, post-quantum security and AI — interests, not claimed expertise.</p>
 <div class="framework" aria-label="How the work connects"><span>Understand</span><span>Experiment</span><span>Build</span><span>Teach</span><span>Share</span><span>Improve</span></div>
   <div class="cols"><p><strong>The Educator.</strong> I explain complex systems, develop learning materials and practical exercises, and help trainees build real competency at the bench — not just memorised definitions.</p>
@@ -150,9 +155,14 @@ document.documentElement.classList.add('js');try{var t=localStorage.getItem('the
 
 
 <section id="contact" class="section reveal contact">
-  <p class="eyebrow">Contact</p>
-  <h2>Let's connect</h2>
-  <p>Reach out for one of these — mentioning which helps me reply with the right detail:</p>
+  <div class="cta">
+    <div>
+      <p class="eyebrow light">Contact</p>
+      <h2>Let&rsquo;s build practical skills.</h2>
+      <p>Reach out for one of these — mentioning which helps me reply with the right detail:</p>
+    </div>
+    <a class="btn gold" href="mailto:isuruchnt2022@gmail.com">Email Isuru</a>
+  </div>
   <p class="contact-email">Email: <a href="mailto:isuruchnt2022@gmail.com">isuruchnt2022@gmail.com</a></p>
   <ul class="intentions">
     <li>Cisco training enquiries</li><li>Instructor development</li><li>Technical collaboration</li>
