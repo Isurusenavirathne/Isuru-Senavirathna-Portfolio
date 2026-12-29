@@ -10,10 +10,10 @@ try{if(!localStorage.getItem('theme'))matchMedia('(prefers-color-scheme: dark)')
   .addEventListener('change',e=>{r.dataset.theme=e.matches?'dark':'light';syncThemeBtn()})}catch(e){}
 /* Mobile menu */
 const mb=document.getElementById('menuBtn'),nav=document.getElementById('primaryNav');
-if(mb&&nav){const ico=document.getElementById('menuIco');
+if(mb&&nav){
   const sync=open=>{mb.setAttribute('aria-expanded',String(open));
-    mb.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
-    if(ico)ico.textContent=open?'✕':'☰'};
+    mb.classList.toggle('open',open);
+    mb.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')};
   const close=()=>{nav.classList.remove('open');sync(false)};
   mb.addEventListener('click',()=>{const open=nav.classList.toggle('open');sync(open);
     if(open){const f=nav.querySelector('a');if(f)f.focus()}});
@@ -32,7 +32,8 @@ const prog=document.getElementById('progress'),toTop=document.getElementById('to
 let maxScroll=0;const measure=()=>{maxScroll=document.documentElement.scrollHeight-innerHeight};
 measure();addEventListener('resize',measure,{passive:true});
 const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;
-  const ratio=maxScroll>0?Math.min(1,Math.max(0,scrollY/maxScroll)):0;if(prog)prog.style.transform='scaleX('+ratio+')';if(railPacket&&!reduce)railPacket.style.transform='translateY('+(ratio*(innerHeight-180))+'px)';
+  const head=document.getElementById('siteHead');if(head)head.classList.toggle('scrolled',scrollY>24);
+  const ratio=maxScroll>0?Math.min(1,Math.max(0,scrollY/maxScroll)):0;if(prog)prog.style.width=(ratio*100)+'%';if(railPacket&&!reduce)railPacket.style.transform='translateY('+(ratio*(innerHeight-180))+'px)';
   if(toTop){const show=scrollY>600;toTop.classList.toggle('show',show);
     toTop.tabIndex=show?0:-1;toTop.setAttribute('aria-hidden',String(!show))}})};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -42,6 +43,17 @@ if('IntersectionObserver'in window){const tio=new IntersectionObserver(es=>{es.f
   {rootMargin:'0px 0px -28% 0px'});tlItems.forEach(li=>tio.observe(li))}
 else tlItems.forEach(li=>li.classList.add('reached'));
 if(toTop)toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+/* Stats counter — numeric stats count up once when visible */
+const counters=[...document.querySelectorAll('[data-count]')];
+const runCounter=el=>{const target=Number(el.dataset.count);if(!Number.isFinite(target))return;
+  if(reduce){el.textContent=String(target);return}
+  const dur=1100,t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+    el.textContent=String(Math.round(target*e));if(p<1)requestAnimationFrame(step)};
+  el.textContent='0';requestAnimationFrame(step)};
+if(counters.length&&'IntersectionObserver'in window){const cio=new IntersectionObserver(es=>{es.forEach(e=>{
+  if(e.isIntersecting){runCounter(e.target);cio.unobserve(e.target)}})},{threshold:.4});
+  counters.forEach(el=>cio.observe(el))}
 /* Scrollspy */
 const navLinks=[...document.querySelectorAll('#primaryNav a[href^="#"]')];
 if(navLinks.length&&'IntersectionObserver'in window){const byId=new Map(navLinks.map(a=>[a.hash.slice(1),a]));
@@ -92,4 +104,27 @@ if(cf){const st=document.getElementById('formStatus');
       ta.select();try{done=document.execCommand('copy')}catch(e){}ta.remove()}
     st.textContent=done?'Message copied — paste it anywhere to send.'
       :'Copy failed in this browser; use Send via WhatsApp instead.'})}
+
+/* Loader — hide on load, with a hard cap so it never blocks the page */
+const loader=document.getElementById('loader');
+if(loader){const hide=()=>loader.classList.add('done');
+  if(reduce||document.readyState==='complete')hide();
+  else{addEventListener('load',()=>setTimeout(hide,650),{once:true});setTimeout(hide,1600)}
+  setTimeout(()=>loader.remove(),2200)}
+/* Cursor effect — ring trails the pointer, grows over interactive elements */
+if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  const ring=document.getElementById('cursorRing'),dot=document.getElementById('cursorDot');
+  if(ring&&dot){let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,shown=false;
+    addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;
+      dot.style.opacity='1';ring.style.opacity='1';
+      dot.style.transform='translate('+(mx-3)+'px,'+(my-3)+'px)';
+      if(!shown){shown=true;rx=mx;ry=my}
+      const hot=e.target.closest&&e.target.closest('a,button,input,select,textarea,label');
+      ring.classList.toggle('grow',!!hot)},{passive:true});
+    document.addEventListener('mouseleave',()=>{dot.style.opacity='0';ring.style.opacity='0'});
+    const follow=()=>{rx+=(mx-rx)*.16;ry+=(my-ry)*.16;
+      const s=ring.classList.contains('grow')?28:17;
+      ring.style.transform='translate('+(rx-s)+'px,'+(ry-s)+'px)';
+      requestAnimationFrame(follow)};
+    requestAnimationFrame(follow)}}
 })();
