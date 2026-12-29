@@ -55,12 +55,11 @@ if(counters.length&&'IntersectionObserver'in window){const cio=new IntersectionO
   if(e.isIntersecting){runCounter(e.target);cio.unobserve(e.target)}})},{threshold:.4});
   counters.forEach(el=>cio.observe(el))}
 /* Scrollspy */
-const navLinks=[...document.querySelectorAll('#primaryNav a[href^="#"]')];
-if(navLinks.length&&'IntersectionObserver'in window){const byId=new Map(navLinks.map(a=>[a.hash.slice(1),a]));
+const navLinks=[...document.querySelectorAll('#primaryNav a[href^="#"],.mobile-dock a[href^="#"]')];
+if(navLinks.length&&'IntersectionObserver'in window){const byId=new Map();navLinks.forEach(a=>{const k=a.hash.slice(1);byId.set(k,[...(byId.get(k)||[]),a])});
   const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
-    navLinks.forEach(a=>a.removeAttribute('aria-current'));const a=byId.get(e.target.id);
-    if(a)a.setAttribute('aria-current','true')})},{rootMargin:'-35% 0px -58% 0px'});
-  byId.forEach((a,id)=>{const el=document.getElementById(id);if(el)spy.observe(el)})}
+    navLinks.forEach(a=>a.removeAttribute('aria-current'));(byId.get(e.target.id)||[]).forEach(a=>a.setAttribute('aria-current','true'))})},{rootMargin:'-35% 0px -58% 0px'});
+  byId.forEach((links,id)=>{const el=document.getElementById(id);if(el)spy.observe(el)})}
 /* Pause SVG packets for reduced motion (incl. runtime changes) */
 const topoSvg=document.querySelector('.topology');
 const applyMotion=()=>{if(topoSvg&&topoSvg.pauseAnimations){
@@ -127,4 +126,28 @@ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
       ring.style.transform='translate('+(rx-s)+'px,'+(ry-s)+'px)';
       requestAnimationFrame(follow)};
     requestAnimationFrame(follow)}}
+
+/* Magnetic buttons — gentle pull toward the pointer (fine pointers only) */
+if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.querySelectorAll('.btn').forEach(btn=>{
+    btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect();
+      const x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;
+      btn.classList.add('magnetic');
+      btn.style.setProperty('--mx',(x*10).toFixed(1)+'px');
+      btn.style.setProperty('--my',(y*7).toFixed(1)+'px')},{passive:true});
+    btn.addEventListener('pointerleave',()=>{btn.classList.remove('magnetic');
+      btn.style.setProperty('--mx','0px');btn.style.setProperty('--my','0px')})})}
+/* Parallax — hero glow + [data-parallax], small clamped offsets, rAF-throttled */
+if(!reduce){
+  const hero=document.querySelector('.hero');
+  const layers=[...document.querySelectorAll('[data-parallax]')];
+  let pTick=false;
+  const parallax=()=>{if(pTick)return;pTick=true;requestAnimationFrame(()=>{pTick=false;
+    if(hero)hero.style.setProperty('--parallax',Math.min(60,scrollY*.08)+'px');
+    layers.forEach(el=>{const r=el.getBoundingClientRect();
+      if(r.bottom<0||r.top>innerHeight)return;
+      const off=(r.top+r.height/2-innerHeight/2)*Number(el.dataset.parallax||0);
+      el.style.transform='translateY('+Math.max(-16,Math.min(16,-off)).toFixed(1)+'px)'})})};
+  addEventListener('scroll',parallax,{passive:true});
+  addEventListener('resize',parallax,{passive:true});parallax()}
 })();
