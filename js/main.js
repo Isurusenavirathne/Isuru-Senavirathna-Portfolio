@@ -34,7 +34,7 @@ measure();addEventListener('resize',measure,{passive:true});
 const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;
   const head=document.getElementById('siteHead');if(head)head.classList.toggle('scrolled',scrollY>24);
   const ratio=maxScroll>0?Math.min(1,Math.max(0,scrollY/maxScroll)):0;if(prog)prog.style.width=(ratio*100)+'%';if(railPacket&&!reduce)railPacket.style.transform='translateY('+(ratio*(innerHeight-180))+'px)';
-  if(toTop){const show=scrollY>600;toTop.classList.toggle('show',show);
+  if(toTop){const show=scrollY>600;toTop.classList.toggle('show',show);toTop.style.setProperty('--p',ratio.toFixed(3));
     toTop.tabIndex=show?0:-1;toTop.setAttribute('aria-hidden',String(!show))}})};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const tlItems=document.querySelectorAll('.timeline li');
