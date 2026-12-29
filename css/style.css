@@ -472,3 +472,42 @@ main{display:block;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
   #cursorRing,#cursorDot{display:none!important}
 }
 @media print{#loader,#cursorRing,#cursorDot{display:none!important}}
+
+
+/* Section numbers + packet rail + fade-in (palette preserved) */
+main{counter-reset:secnum}
+.section>.eyebrow,.section .cta .eyebrow{counter-increment:secnum}
+.section>.eyebrow::before,.section .cta .eyebrow::before{content:"0" counter(secnum) " —";
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.section .cta .eyebrow::before{color:var(--gold)}
+/* Packet rail — fixed left line, packet travels with scroll (JS moves #railPacket) */
+#packetRail{display:none}
+@media(min-width:1280px){
+  #packetRail{display:block;position:fixed;left:calc((100vw - var(--max))/2 - 44px);top:110px;bottom:70px;
+    width:2px;z-index:60;background:linear-gradient(180deg,transparent,var(--border-strong) 8%,var(--border-strong) 92%,transparent);
+    opacity:.75;pointer-events:none}
+  .rail-node{position:absolute;left:50%;width:7px;height:7px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--accent);transform:translate(-50%,-50%)}
+  #railPacket{position:absolute;left:50%;top:0;width:13px;height:13px;border-radius:50%;
+    background:var(--accent);border:2px solid var(--gold);transform:translate(-50%,0);
+    box-shadow:0 0 0 5px var(--sel),0 4px 12px rgba(135,102,56,.4);will-change:transform}
+}
+/* Fade-in — sections rise gently; cards stagger in */
+.js .reveal{opacity:0;transform:translateY(26px);filter:blur(3px);
+  transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease)}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+.js .reveal.in .grid article,.js .reveal.in .timeline li,.js .reveal.in .cred,.js .reveal.in .badge-panel{animation:fadeUp .65s var(--ease) backwards}
+.js .reveal.in .grid article:nth-child(2),.js .reveal.in .timeline li:nth-child(2),.js .reveal.in .cred:nth-child(2){animation-delay:.08s}
+.js .reveal.in .grid article:nth-child(3),.js .reveal.in .timeline li:nth-child(3){animation-delay:.16s}
+.js .reveal.in .grid article:nth-child(4),.js .reveal.in .timeline li:nth-child(4){animation-delay:.24s}
+.js .reveal.in .grid article:nth-child(5){animation-delay:.32s}
+.js .reveal.in .grid article:nth-child(6){animation-delay:.4s}
+.js .hero-copy,.js .hero .panel,.js .stats{animation:fadeUp .9s var(--ease) both}
+.js .hero .panel{animation-delay:.15s}
+.js .stats{animation-delay:.3s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1;transform:none;filter:none}
+  #packetRail{display:none!important}
+}
+@media print{#packetRail{display:none!important}}
