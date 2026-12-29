@@ -28,11 +28,11 @@ const io=(!reduce&&'IntersectionObserver'in window)?new IntersectionObserver(es=
   if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px 8% 0px'}):null;
 document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
 /* Scroll progress + back to top (single rAF handler) */
-const prog=document.getElementById('progress'),toTop=document.getElementById('toTop');let tick=false;
+const prog=document.getElementById('progress'),toTop=document.getElementById('toTop'),railPacket=document.getElementById('railPacket');let tick=false;
 let maxScroll=0;const measure=()=>{maxScroll=document.documentElement.scrollHeight-innerHeight};
 measure();addEventListener('resize',measure,{passive:true});
 const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;
-  if(prog)prog.style.transform='scaleX('+(maxScroll>0?Math.min(1,scrollY/maxScroll):0)+')';
+  const ratio=maxScroll>0?Math.min(1,Math.max(0,scrollY/maxScroll)):0;if(prog)prog.style.transform='scaleX('+ratio+')';if(railPacket&&!reduce)railPacket.style.transform='translateY('+(ratio*(innerHeight-180))+'px)';
   if(toTop){const show=scrollY>600;toTop.classList.toggle('show',show);
     toTop.tabIndex=show?0:-1;toTop.setAttribute('aria-hidden',String(!show))}})};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
